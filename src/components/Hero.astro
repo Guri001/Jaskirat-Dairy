@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDownRight, Sprout } from 'lucide-astro';
+import { FARM_IMAGES } from '@/data/dairy';
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<section
+  id="home"
+  class="relative flex min-h-[84vh] flex-col justify-between overflow-hidden bg-forest pt-24 text-warm-white sm:pt-28 lg:min-h-[90vh]"
+>
+  <!-- Parallax Background Image Layer -->
+  <div id="hero-bg-layer" class="pointer-events-none absolute inset-0 will-change-transform">
+    <Image
+      src={FARM_IMAGES.heroPasture.src}
+      alt={FARM_IMAGES.heroPasture.alt}
+      widths={[768, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-[115%] w-full object-cover object-center"
+    />
+    <!-- Soothing forest-green readability veil -->
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-forest/95 via-forest/78 to-forest/35"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-forest/85 via-transparent to-forest/45"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <!-- Decorative Parallax Botanical Accent -->
+  <div
+    id="hero-decor-layer"
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-24 top-28 hidden h-96 w-96 rounded-full border border-warm-white/15 bg-sage/10 blur-xs lg:block"
+  ></div>
+
+  <!-- Foreground Hero Content -->
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <div id="hero-text-layer" class="max-w-2xl space-y-6 will-change-transform">
+      <div class="inline-flex items-center gap-2 rounded-full border border-warm-white/25 bg-warm-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cream backdrop-blur-sm">
+        <Sprout class="h-3.5 w-3.5 text-sage" aria-hidden="true" />
+        <span>{SITE_CONFIG.businessName} • Batala, Punjab</span>
+      </div>
+
+      <h1 class="font-editorial text-4xl font-bold leading-[1.12] tracking-tight text-warm-white sm:text-5xl lg:text-6xl">
+        {SITE_CONFIG.tagline}
+      </h1>
+
+      <p class="max-w-xl text-base leading-relaxed text-cream/90 sm:text-lg">
+        Fresh cow and buffalo milk from a farm committed to animal welfare, quality feed and responsible dairy farming.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        <a
+          href="#products"
+          class="inline-flex items-center gap-2 rounded-full bg-warm-white px-6 py-3.5 text-sm font-semibold text-forest shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-cream"
+        >
+          <span>Explore Products</span>
+          <ArrowDownRight class="h-4 w-4 text-primary" aria-hidden="true" />
+        </a>
+        <a
+          href="#animal-welfare"
+          class="inline-flex items-center gap-2 rounded-full border border-warm-white/35 bg-warm-white/10 px-6 py-3.5 text-sm font-semibold text-warm-white backdrop-blur-sm transition-all duration-200 hover:bg-warm-white/20"
+        >
+          <span>Our Farming Practices</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Cream Transition Curve into Next Section -->
+  <div class="pointer-events-none relative z-10 -mb-px leading-none">
+    <svg viewBox="0 0 1440 56" class="block h-8 w-full sm:h-12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,26 C360,64 1080,-8 1440,30 L1440,56 L0,56 Z" fill="#F7F5EB" />
+    </svg>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initHeroParallax() {
+    const hero = document.getElementById('home');
+    const bgLayer = document.getElementById('hero-bg-layer');
+    const textLayer = document.getElementById('hero-text-layer');
+    const decorLayer = document.getElementById('hero-decor-layer');
+
+    if (!hero || !bgLayer || !textLayer) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.to(bgLayer, {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+
+        gsap.to(textLayer, {
+          y: -36,
+          opacity: 0.85,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+
+        if (decorLayer) {
+          gsap.to(decorLayer, {
+            y: -70,
+            x: -24,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: hero,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.8,
+            },
+          });
+        }
+      }, hero);
+
+      return () => ctx.revert();
+    });
+  }
+
+  initHeroParallax();
+</script>
+

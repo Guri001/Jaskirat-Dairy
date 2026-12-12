@@ -1,0 +1,406 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ClipboardCheck,
+  Droplets,
+  ShieldCheck,
+  Sparkles,
+  Stethoscope,
+  Wheat,
+  Wind,
+} from 'lucide-astro';
+import { WELFARE_CHECKPOINTS } from '@/data/dairy';
+
+const iconMap = {
+  wheat: Wheat,
+  wind: Wind,
+  droplets: Droplets,
+  sparkles: Sparkles,
+  stethoscope: Stethoscope,
+  shield: ShieldCheck,
+  clipboard: ClipboardCheck,
+} as const;
+---
+
+<section id="animal-welfare" class="bg-cream pb-20 pt-20 sm:pb-24 sm:pt-24 lg:pb-0 lg:pt-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+        Animal Welfare &amp; Farm Management
+      </p>
+      <h2 class="font-editorial text-3xl font-bold tracking-tight text-forest sm:text-4xl">
+        Healthy, Comfortable Animals Produce Pure Milk
+      </h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Scroll through our seven daily farm management practices - from balanced nutrition and clean sheds to veterinary care and health record-keeping.
+      </p>
+    </div>
+  </div>
+
+  <div
+    id="welfare-pin-stage"
+    class="mt-12 bg-cream lg:mt-8 lg:flex lg:min-h-[calc(100vh-4rem)] lg:items-center lg:py-6"
+  >
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <!-- Vertical Timeline Checkpoints -->
+        <div class="lg:col-span-6">
+          <div id="welfare-steps-viewport" class="lg:-mx-1 lg:overflow-clip">
+            <div id="welfare-steps-track" class="px-1 py-1.5 will-change-transform">
+              <div class="relative">
+                <!-- Vertical Track & Progress Indicator -->
+                <div
+                  aria-hidden="true"
+                  class="absolute bottom-6 left-5 top-6 w-0.5 bg-beige"
+                >
+                  <div
+                    id="welfare-progress-line"
+                    class="w-full origin-top bg-primary transition-all duration-300"
+                    style="height: 14%;"
+                  ></div>
+                </div>
+
+                <div class="space-y-4">
+          {
+            WELFARE_CHECKPOINTS.map((item, idx) => {
+              const Icon = iconMap[item.icon];
+              return (
+                <button
+                  type="button"
+                  data-welfare-step={idx}
+                  aria-expanded={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'welfare-step group relative flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-all duration-300 sm:p-5',
+                    idx === 0
+                      ? 'is-active border-primary bg-primary text-warm-white shadow-md'
+                      : 'border-beige bg-warm-white text-ink hover:border-primary/40',
+                  ]}
+                >
+                  <span
+                    class:list={[
+                      'welfare-dot relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-300',
+                      idx === 0
+                        ? 'bg-warm-white text-primary'
+                        : 'bg-cream text-forest ring-1 ring-beige',
+                    ]}
+                  >
+                    <Icon class="h-4 w-4" aria-hidden="true" />
+                  </span>
+
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span
+                        class:list={[
+                          'welfare-num text-xs font-semibold uppercase tracking-wider',
+                          idx === 0 ? 'text-cream/90' : 'text-primary',
+                        ]}
+                      >
+                        Checkpoint {item.number}
+                      </span>
+                    </div>
+                    <h3 class="font-editorial text-lg font-bold leading-snug">{item.title}</h3>
+                    <p
+                      class:list={[
+                        'welfare-summary text-sm leading-relaxed',
+                        idx === 0 ? 'text-cream/90' : 'text-ink/75',
+                      ]}
+                    >
+                      {item.summary}
+                    </p>
+                    <!-- Mobile naturally expanding detail (hidden on lg where sticky stage handles visual) -->
+                    <div
+                      class:list={[
+                        'welfare-mobile-detail pt-2 text-xs leading-relaxed lg:hidden',
+                        idx === 0 ? 'block text-cream/95' : 'hidden text-ink/80',
+                      ]}
+                    >
+                      <p>{item.detail}</p>
+                      <div class="mt-3 overflow-hidden rounded-xl border border-warm-white/20">
+                        <Image
+                          src={item.image}
+                          alt={item.alt}
+                          widths={[480, 720]}
+                          sizes="(max-width: 1024px) 90vw, 400px"
+                          loading="lazy"
+                          class="aspect-[16/10] w-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              );
+            })
+          }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky / Pinned Desktop Showcase Stage (Updates on Scroll & Click) -->
+        <div class="hidden lg:col-span-6 lg:block">
+          <div id="welfare-stage-card" class="overflow-hidden rounded-3xl border border-beige bg-warm-white p-5 shadow-sm">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-forest/10 lg:aspect-auto lg:h-[clamp(250px,45vh,400px)]">
+            {
+              WELFARE_CHECKPOINTS.map((item, idx) => (
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[600, 960]}
+                  sizes="45vw"
+                  loading="lazy"
+                  data-welfare-photo={idx}
+                  class:list={[
+                    'welfare-photo absolute inset-0 h-full w-full object-cover transition-opacity duration-500',
+                    idx === 0 ? 'opacity-100' : 'pointer-events-none opacity-0',
+                  ]}
+                />
+              ))
+            }
+          </div>
+
+          <div class="mt-5 space-y-2.5 px-1">
+            <div class="flex items-center justify-between text-xs">
+              <span id="welfare-stage-tag" class="font-semibold uppercase tracking-wider text-primary">
+                Practice 01 of 07
+              </span>
+            </div>
+            <h3 id="welfare-stage-title" class="font-editorial text-2xl font-bold text-forest">
+              {WELFARE_CHECKPOINTS[0].title}
+            </h3>
+            <p id="welfare-stage-detail" class="text-sm leading-relaxed text-ink/85">
+              {WELFARE_CHECKPOINTS[0].detail}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const WELFARE_COPY = [
+    {
+      number: '01',
+      title: 'Nutritious and Quality Feed',
+      detail:
+        'Cows and buffaloes receive nutritious and quality feed selected carefully to support natural herd health and clean milk production.',
+    },
+    {
+      number: '02',
+      title: 'Clean and Ventilated Sheds',
+      detail:
+        'Animal sheds are kept clean and properly ventilated so the herd stays comfortable across Punjab’s seasonal temperatures.',
+    },
+    {
+      number: '03',
+      title: 'Regular Water Baths and Animal Cleaning',
+      detail:
+        'Cows and buffaloes receive regular water baths and cleaning to maintain animal comfort, coolness, and daily hygiene.',
+    },
+    {
+      number: '04',
+      title: 'Farm Premises Cleaning and Maintenance',
+      detail:
+        'Regular cleaning and maintenance of farm premises keep milking and housing areas orderly and sanitary every day.',
+    },
+    {
+      number: '05',
+      title: 'Periodic Veterinary Health Check-ups',
+      detail:
+        'Periodic veterinary health check-ups help ensure every cow and buffalo remains healthy and receives timely care.',
+    },
+    {
+      number: '06',
+      title: 'Proper Animal Vaccination',
+      detail:
+        'Proper animal vaccination schedules are followed responsibly to protect herd wellness year-round.',
+    },
+    {
+      number: '07',
+      title: 'Maintenance of Animal Health and Vaccination Records',
+      detail:
+        'Animal health and vaccination records are diligently maintained on the farm for consistent long-term herd management.',
+    },
+  ];
+
+  function initWelfareTimeline() {
+    const steps = Array.from(document.querySelectorAll<HTMLButtonElement>('.welfare-step'));
+    const photos = Array.from(document.querySelectorAll<HTMLElement>('.welfare-photo'));
+    const progressLine = document.getElementById('welfare-progress-line');
+    const stageTag = document.getElementById('welfare-stage-tag');
+    const stageTitle = document.getElementById('welfare-stage-title');
+    const stageDetail = document.getElementById('welfare-stage-detail');
+    const pinStage = document.getElementById('welfare-pin-stage');
+    const viewport = document.getElementById('welfare-steps-viewport');
+    const track = document.getElementById('welfare-steps-track');
+    const stageCard = document.getElementById('welfare-stage-card');
+    const headerBar = document.getElementById('header-bar');
+
+    if (!steps.length) return;
+
+    let activeIdx = 0;
+    let activeScrollTrigger: ScrollTrigger | null = null;
+
+    function activateCheckpoint(nextIdx: number) {
+      activeIdx = nextIdx;
+      steps.forEach((step, idx) => {
+        const isActive = idx === nextIdx;
+        step.setAttribute('aria-expanded', String(isActive));
+
+        step.classList.toggle('is-active', isActive);
+        step.classList.toggle('border-primary', isActive);
+        step.classList.toggle('bg-primary', isActive);
+        step.classList.toggle('text-warm-white', isActive);
+        step.classList.toggle('shadow-md', isActive);
+
+        step.classList.toggle('border-beige', !isActive);
+        step.classList.toggle('bg-warm-white', !isActive);
+        step.classList.toggle('text-ink', !isActive);
+
+        const dot = step.querySelector('.welfare-dot');
+        const num = step.querySelector('.welfare-num');
+        const sum = step.querySelector('.welfare-summary');
+        const mobDetail = step.querySelector('.welfare-mobile-detail');
+
+        dot?.classList.toggle('bg-warm-white', isActive);
+        dot?.classList.toggle('text-primary', isActive);
+        dot?.classList.toggle('bg-cream', !isActive);
+        dot?.classList.toggle('text-forest', !isActive);
+
+        num?.classList.toggle('text-cream/90', isActive);
+        num?.classList.toggle('text-primary', !isActive);
+
+        sum?.classList.toggle('text-cream/90', isActive);
+        sum?.classList.toggle('text-ink/75', !isActive);
+
+        if (mobDetail) {
+          mobDetail.classList.toggle('hidden', !isActive);
+          mobDetail.classList.toggle('block', isActive);
+          mobDetail.classList.toggle('text-cream/95', isActive);
+        }
+      });
+
+      photos.forEach((photo, idx) => {
+        const isActive = idx === nextIdx;
+        photo.classList.toggle('opacity-100', isActive);
+        photo.classList.toggle('opacity-0', !isActive);
+        photo.classList.toggle('pointer-events-none', !isActive);
+      });
+
+      if (progressLine) {
+        const pct = ((nextIdx + 1) / steps.length) * 100;
+        progressLine.style.height = `${pct}%`;
+      }
+
+      const data = WELFARE_COPY[nextIdx];
+      if (data) {
+        if (stageTag) stageTag.textContent = `Practice ${data.number} of 0${steps.length}`;
+        if (stageTitle) stageTitle.textContent = data.title;
+        if (stageDetail) stageDetail.textContent = data.detail;
+      }
+    }
+
+    steps.forEach((step, idx) => {
+      step.addEventListener('click', () => {
+        if (activeScrollTrigger) {
+          const targetProgress =
+            idx === 0 ? 0.01 : Math.min(0.95, (idx + 0.5) / steps.length);
+          const targetY =
+            activeScrollTrigger.start +
+            targetProgress * (activeScrollTrigger.end - activeScrollTrigger.start);
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          activateCheckpoint(idx);
+        }
+      });
+    });
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      if (!pinStage) return;
+
+      const getHeaderOffset = () => {
+        if (!headerBar) return 72;
+        return Math.ceil(headerBar.getBoundingClientRect().height) + 8;
+      };
+
+      let cachedMaxTranslate = 0;
+
+      const syncViewportHeight = () => {
+        if (!viewport || !track) return;
+        const cardHeight = stageCard ? Math.ceil(stageCard.getBoundingClientRect().height) : 520;
+        const availableHeight = Math.max(360, window.innerHeight - getHeaderOffset() - 48);
+        const targetHeight = Math.min(
+          track.scrollHeight,
+          Math.max(cardHeight, 420),
+          availableHeight
+        );
+        viewport.style.height = `${targetHeight}px`;
+        cachedMaxTranslate = Math.max(0, track.scrollHeight - targetHeight);
+      };
+
+      const ctx = gsap.context(() => {
+        syncViewportHeight();
+
+        const totalSteps = steps.length;
+        const transitionSpan = (totalSteps - 1) / totalSteps;
+        const setTrackY = track ? gsap.quickSetter(track, 'y', 'px') : null;
+
+        const syncFromProgress = (progress: number) => {
+          const nextIdx = Math.min(totalSteps - 1, Math.floor(progress * totalSteps));
+          if (nextIdx !== activeIdx) {
+            activateCheckpoint(nextIdx);
+          }
+
+          if (setTrackY) {
+            const translateProgress =
+              transitionSpan > 0 ? Math.min(1, progress / transitionSpan) : 1;
+            setTrackY(-cachedMaxTranslate * translateProgress);
+          }
+        };
+
+        activeScrollTrigger = ScrollTrigger.create({
+          trigger: pinStage,
+          start: () => `top ${getHeaderOffset()}px`,
+          end: () => `+=${Math.max(1680, totalSteps * 260)}`,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          refreshPriority: 1,
+          onRefreshInit: () => {
+            syncViewportHeight();
+          },
+          onRefresh: (self) => {
+            syncFromProgress(self.progress);
+          },
+          onUpdate: (self) => {
+            syncFromProgress(self.progress);
+          },
+        });
+      });
+
+      let disposed = false;
+      document.fonts?.ready?.then(() => {
+        if (!disposed) ScrollTrigger.refresh();
+      });
+
+      return () => {
+        disposed = true;
+        activeScrollTrigger = null;
+        if (viewport) viewport.style.height = '';
+        if (track) gsap.set(track, { clearProps: 'transform' });
+        ctx.revert();
+      };
+    });
+  }
+
+  initWelfareTimeline();
+</script>
+

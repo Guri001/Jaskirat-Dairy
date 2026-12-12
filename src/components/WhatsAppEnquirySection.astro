@@ -1,0 +1,197 @@
+---
+import { CalendarClock, Mail, MessageCircle, Phone, Send, User } from 'lucide-astro';
+import { PRODUCTS } from '@/data/dairy';
+import { buildWhatsAppUrl, SITE_CONFIG } from '@/data/site';
+
+const initialMessage =
+  'Hello Jaskirat Dairy, I would like to enquire about the latest weekly price list and product availability.';
+const initialHref = buildWhatsAppUrl(initialMessage);
+---
+
+<section id="live-enquiry" class="bg-cream py-20 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 rounded-3xl border border-beige bg-warm-white p-6 shadow-sm sm:p-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left: Weekly Price Policy & Product Selector -->
+      <div class="space-y-6 lg:col-span-6">
+        <div class="space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+            Live Price &amp; WhatsApp Enquiry
+          </p>
+          <h2 class="font-editorial text-3xl font-bold tracking-tight text-forest sm:text-4xl">
+            Ask Directly for This Week’s Dairy Rates
+          </h2>
+          <p class="text-base leading-relaxed text-ink/80">
+            {SITE_CONFIG.pricingPolicy.explanation}
+          </p>
+        </div>
+
+        <div class="flex items-start gap-3 rounded-2xl border border-beige bg-cream p-4 text-sm text-ink/85">
+          <CalendarClock class="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            <div class="font-semibold text-forest">{SITE_CONFIG.pricingPolicy.officeNote}</div>
+            <div class="mt-0.5 text-xs text-ink/70">
+              Select a topic below to prepare your WhatsApp message to {SITE_CONFIG.owner.name}.
+            </div>
+          </div>
+        </div>
+
+        <!-- Product / Topic Pills -->
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-ink/70">
+            Choose Enquiry Topic
+          </div>
+          <div id="wa-topic-pills" class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-wa-topic="Weekly Price List"
+              class="wa-topic-btn rounded-full border border-primary bg-primary px-3.5 py-1.5 text-xs font-semibold text-warm-white transition-colors"
+            >
+              Weekly Price List
+            </button>
+            {
+              PRODUCTS.map((product) => (
+                <button
+                  type="button"
+                  data-wa-topic={product.name}
+                  class="wa-topic-btn rounded-full border border-beige bg-cream px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-primary/50 hover:text-primary"
+                >
+                  {product.name}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Owner & Direct Contact Strip -->
+        <div class="grid grid-cols-1 gap-3 border-t border-beige pt-5 text-sm sm:grid-cols-2">
+          <div class="flex items-center gap-2.5">
+            <User class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              <strong>{SITE_CONFIG.owner.name}</strong> ({SITE_CONFIG.owner.designation})
+            </span>
+          </div>
+          <a
+            href={SITE_CONFIG.contact.telHref}
+            class="inline-flex items-center gap-2.5 font-medium text-forest hover:text-primary"
+          >
+            <Phone class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>{SITE_CONFIG.contact.mobileDisplay}</span>
+          </a>
+          <a
+            href={SITE_CONFIG.contact.mailtoHref}
+            class="inline-flex items-center gap-2.5 text-ink/85 hover:text-primary sm:col-span-2"
+          >
+            <Mail class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>{SITE_CONFIG.contact.email}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Interactive WhatsApp Message Composer & Preview -->
+      <div class="lg:col-span-6">
+        <div class="flex h-full flex-col justify-between rounded-3xl border border-beige bg-cream p-5 sm:p-6">
+          <div class="space-y-4">
+            <!-- Preview Header -->
+            <div class="flex items-center justify-between border-b border-beige pb-4">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-forest font-editorial text-sm font-bold text-warm-white">
+                  JD
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-forest">
+                    {SITE_CONFIG.businessName} - {SITE_CONFIG.owner.name}
+                  </div>
+                  <div class="text-xs text-primary">
+                    WhatsApp Enquiry • {SITE_CONFIG.contact.mobileDisplay}
+                  </div>
+                </div>
+              </div>
+              <span class="rounded-full bg-warm-white px-2.5 py-1 text-xs font-medium text-ink/70 ring-1 ring-beige">
+                Message Preview
+              </span>
+            </div>
+
+            <!-- Editable Message Preview Bubble -->
+            <div class="space-y-2">
+              <label for="wa-custom-message" class="block text-xs font-medium text-ink/75">
+                Message Preview (editable before sending on WhatsApp):
+              </label>
+              <textarea
+                id="wa-custom-message"
+                rows={4}
+                class="w-full rounded-2xl border border-beige bg-warm-white p-4 text-sm leading-relaxed text-ink shadow-inner focus:border-primary focus:outline-none"
+              >{initialMessage}</textarea>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-3">
+            <a
+              id="wa-live-cta"
+              href={initialHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-warm-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest"
+            >
+              <MessageCircle class="h-4 w-4" aria-hidden="true" />
+              <span>Enquire on WhatsApp</span>
+              <Send class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <p class="text-center text-xs text-ink/65">
+              Opens official WhatsApp chat with {SITE_CONFIG.contact.mobileDisplay}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initWhatsAppModule() {
+    const topicButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.wa-topic-btn'));
+    const textarea = document.getElementById('wa-custom-message') as HTMLTextAreaElement | null;
+    const ctaLink = document.getElementById('wa-live-cta') as HTMLAnchorElement | null;
+
+    if (!textarea || !ctaLink || !topicButtons.length) return;
+
+    const WHATSAPP_NUM = '919780650443';
+
+    function updateHref(message: string) {
+      const trimmed = message.trim() || 'Hello Jaskirat Dairy, I would like to enquire about your products.';
+      ctaLink!.href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(trimmed)}`;
+    }
+
+    topicButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const topic = btn.dataset.waTopic || 'Weekly Price List';
+
+        topicButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('bg-primary', active);
+          b.classList.toggle('border-primary', active);
+          b.classList.toggle('text-warm-white', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('bg-cream', !active);
+          b.classList.toggle('border-beige', !active);
+          b.classList.toggle('text-ink', !active);
+          b.classList.toggle('font-medium', !active);
+        });
+
+        const nextMessage =
+          topic === 'Weekly Price List'
+            ? 'Hello Jaskirat Dairy, I would like to enquire about the latest weekly price list and product availability.'
+            : `Hello Jaskirat Dairy, I would like to enquire about ${topic}. Please share the current price and availability.`;
+
+        textarea.value = nextMessage;
+        updateHref(nextMessage);
+      });
+    });
+
+    textarea.addEventListener('input', () => {
+      updateHref(textarea.value);
+    });
+  }
+
+  initWhatsAppModule();
+</script>
+

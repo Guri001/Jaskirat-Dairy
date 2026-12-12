@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import { Building2, Calendar, MapPin, User } from 'lucide-astro';
+import { FARM_IMAGES } from '@/data/dairy';
+import { SITE_CONFIG } from '@/data/site';
+
+const milestones = [
+  {
+    label: '1 January 2018',
+    title: 'Established in Batala, Punjab',
+    detail:
+      'Jaskirat Singh founded Jaskirat Dairy as a Sole Proprietorship, combining his family agricultural background with responsible dairy farming.',
+  },
+  {
+    label: 'Dairy Product Manufacturing',
+    title: 'Fresh Milk & Traditional Dairy',
+    detail:
+      'Focused on producing fresh cow and buffalo milk alongside curd (dahi), cream, butter, cheese, ghee, and khoya.',
+  },
+  {
+    label: 'Community & Responsible Farming',
+    title: 'Welfare, Hygiene & Sustainability',
+    detail:
+      'Serving local customers, surrounding village residents, and Amul milk processing facilities with steady attention to animal care and farm hygiene.',
+  },
+];
+---
+
+<section id="about" class="bg-cream py-20 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <!-- Editorial Photo Composition (Truthfully Labeled as Representative Imagery) -->
+      <div class="about-reveal lg:col-span-6">
+        <div class="relative">
+          <div class="overflow-hidden rounded-3xl border border-beige bg-warm-white p-3 shadow-sm">
+            <div class="overflow-hidden rounded-2xl">
+              <Image
+                src={FARM_IMAGES.aboutCow.src}
+                alt={FARM_IMAGES.aboutCow.alt}
+                widths={[600, 960]}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Secondary Overlapping Buffalo Inset on Larger Screens -->
+          <div class="mt-4 overflow-hidden rounded-2xl border border-beige bg-warm-white p-2 shadow-md sm:absolute sm:-bottom-8 sm:-right-4 sm:mt-0 sm:w-56">
+            <Image
+              src={FARM_IMAGES.aboutBuffalo.src}
+              alt={FARM_IMAGES.aboutBuffalo.alt}
+              widths={[400, 600]}
+              sizes="240px"
+              loading="lazy"
+              class="aspect-[4/3] w-full rounded-xl object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Business & Owner Story -->
+      <div class="about-reveal space-y-6 lg:col-span-6">
+        <div class="space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+            About Jaskirat Dairy
+          </p>
+          <h2 class="font-editorial text-3xl font-bold tracking-tight text-forest sm:text-4xl">
+            Rooted in Punjab’s Agricultural Heritage Since 2018
+          </h2>
+        </div>
+
+        <div class="space-y-3.5 text-base leading-relaxed text-ink/85">
+          {SITE_CONFIG.about.businessParagraphs.map((para) => <p>{para}</p>)}
+        </div>
+
+        <!-- Owner Introduction -->
+        <div class="rounded-2xl border border-beige bg-warm-white p-5 sm:p-6">
+          <div class="mb-2 flex items-center gap-2.5 text-sm font-semibold text-forest">
+            <User class="h-4 w-4 text-primary" aria-hidden="true" />
+            <span>{SITE_CONFIG.owner.name} - {SITE_CONFIG.owner.designation}</span>
+          </div>
+          <div class="space-y-2.5 text-sm leading-relaxed text-ink/80">
+            {SITE_CONFIG.about.ownerParagraphs.map((para) => <p>{para}</p>)}
+          </div>
+        </div>
+
+        <!-- Factual Business Metadata Pills -->
+        <div class="grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
+          <div class="flex items-center gap-2 rounded-xl border border-beige bg-warm-white px-3.5 py-2.5">
+            <Calendar class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>Est. {SITE_CONFIG.establishedDate}</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-xl border border-beige bg-warm-white px-3.5 py-2.5">
+            <Building2 class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>{SITE_CONFIG.businessType}</span>
+          </div>
+          <div class="flex items-center gap-2 rounded-xl border border-beige bg-warm-white px-3.5 py-2.5">
+            <MapPin class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>Batala, Punjab</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Establishment Timeline -->
+    <div class="about-reveal mt-16 border-t border-beige pt-12 lg:mt-20">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          milestones.map((item) => (
+            <div class="relative border-l-2 border-sage pl-5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-primary">
+                {item.label}
+              </span>
+              <h3 class="font-editorial mt-1 text-lg font-bold text-forest">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink/80">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const aboutElements = document.querySelectorAll('.about-reveal');
+  if (aboutElements.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    aboutElements.forEach((el) => {
+      el.classList.add('opacity-0', 'translate-y-5', 'transition-all', 'duration-700', 'ease-out');
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('opacity-0', 'translate-y-5');
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+
+    aboutElements.forEach((el) => io.observe(el));
+  }
+</script>
+

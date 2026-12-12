@@ -1,0 +1,23 @@
+---
+import { MessageCircle } from 'lucide-astro';
+import { buildWhatsAppUrl } from '@/data/site';
+
+const floatingWaUrl = buildWhatsAppUrl(
+  'Hello Jaskirat Dairy, I would like to enquire about current prices and availability.'
+);
+---
+
+<div class="pointer-events-none fixed bottom-4 right-4 z-30 sm:bottom-6 sm:right-6">
+  <a
+    href={floatingWaUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Enquire on WhatsApp"
+    class="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-warm-white shadow-lg ring-1 ring-warm-white/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest"
+  >
+    <MessageCircle class="h-4 w-4" aria-hidden="true" />
+    <span class="hidden sm:inline">Enquire on WhatsApp</span>
+    <span class="sm:hidden">WhatsApp</span>
+  </a>
+</div>
+

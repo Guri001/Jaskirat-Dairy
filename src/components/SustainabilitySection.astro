@@ -1,0 +1,189 @@
+---
+import { Image } from 'astro:assets';
+import { Flame, Leaf, Recycle, Sprout } from 'lucide-astro';
+import { FARM_IMAGES, SUSTAINABILITY_STAGES } from '@/data/dairy';
+
+const iconMap = {
+  recycle: Recycle,
+  flame: Flame,
+  leaf: Leaf,
+  sprout: Sprout,
+} as const;
+---
+
+<section id="sustainability" class="border-y border-beige bg-warm-white py-20 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-2xl space-y-3">
+        <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+          Sustainable Farming Practices
+        </p>
+        <h2 class="font-editorial text-3xl font-bold tracking-tight text-forest sm:text-4xl">
+          Responsible Circular Farming - Zero Waste
+        </h2>
+        <p class="text-base leading-relaxed text-ink/80">
+          Animal waste generated at the dairy farm is utilised thoughtfully for biogas production, natural fertiliser production, and improving agricultural soil fertility.
+        </p>
+      </div>
+
+      <span class="inline-flex w-fit items-center gap-2 rounded-full border border-beige bg-cream px-4 py-2 text-xs font-medium text-forest">
+        <Recycle class="h-4 w-4 text-primary" aria-hidden="true" />
+        <span>Sustainable Use of Available Resources</span>
+      </span>
+    </div>
+
+    <!-- Circular Sustainability Flow Diagram (SVG + Progressive GSAP ScrollTrigger) -->
+    <div id="sustain-diagram" class="relative mt-12 rounded-3xl border border-beige bg-cream p-6 sm:p-8 lg:p-10">
+      <!-- Desktop Horizontal Progressive SVG Connector -->
+      <svg
+        viewBox="0 0 1000 44"
+        class="pointer-events-none mb-4 hidden h-10 w-full lg:block"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <line x1="110" y1="22" x2="890" y2="22" stroke="#D7CEBC" stroke-width="3" stroke-linecap="round" />
+        <line
+          id="sustain-flow-line"
+          x1="110"
+          y1="22"
+          x2="890"
+          y2="22"
+          stroke="#276B43"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-dasharray="780"
+          stroke-dashoffset="780"
+        />
+        <!-- Arrow heads -->
+        <polyline points="355,14 366,22 355,30" fill="none" stroke="#276B43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="615,14 626,22 615,30" fill="none" stroke="#276B43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="878,14 889,22 878,30" fill="none" stroke="#276B43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          SUSTAINABILITY_STAGES.map((stage, idx) => {
+            const Icon = iconMap[stage.icon];
+            const isFinal = idx === SUSTAINABILITY_STAGES.length - 1;
+            return (
+              <div
+                data-sustain-node={idx}
+                class:list={[
+                  'sustain-node flex flex-col items-start gap-4 rounded-2xl border p-5 transition-colors duration-300',
+                  isFinal
+                    ? 'border-primary/40 bg-warm-white shadow-sm'
+                    : 'border-beige bg-warm-white',
+                ]}
+              >
+                <div class="flex w-full items-center justify-between">
+                  <span
+                    class:list={[
+                      'sustain-circle flex h-12 w-12 items-center justify-center rounded-full transition-all duration-500',
+                      isFinal
+                        ? 'bg-primary text-warm-white ring-4 ring-primary/15'
+                        : 'bg-cream text-primary ring-1 ring-beige',
+                    ]}
+                  >
+                    <Icon class="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-ink/60">
+                    Stage {stage.step}
+                  </span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <h3 class="font-editorial text-lg font-bold text-forest">{stage.title}</h3>
+                  <p class="text-sm leading-relaxed text-ink/80">{stage.description}</p>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <!-- Supporting Imagery Strip -->
+      <div class="mt-8 grid grid-cols-1 gap-5 border-t border-beige pt-8 md:grid-cols-2">
+        <figure class="overflow-hidden rounded-2xl border border-beige bg-warm-white p-3">
+          <Image
+            src={FARM_IMAGES.biogasPlant.src}
+            alt={FARM_IMAGES.biogasPlant.alt}
+            widths={[500, 800]}
+            sizes="(max-width: 768px) 100vw, 45vw"
+            loading="lazy"
+            class="aspect-[16/9] w-full rounded-xl object-cover"
+          />
+        </figure>
+
+        <figure class="overflow-hidden rounded-2xl border border-beige bg-warm-white p-3">
+          <Image
+            src={FARM_IMAGES.punjabFields.src}
+            alt={FARM_IMAGES.punjabFields.alt}
+            widths={[500, 800]}
+            sizes="(max-width: 768px) 100vw, 45vw"
+            loading="lazy"
+            class="aspect-[16/9] w-full rounded-xl object-cover"
+          />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initSustainabilityAnimation() {
+    const diagram = document.getElementById('sustain-diagram');
+    const flowLine = document.getElementById('sustain-flow-line');
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('.sustain-node'));
+
+    if (!diagram || !nodes.length) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      if (flowLine) flowLine.style.strokeDashoffset = '0';
+    });
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: diagram,
+            start: 'top 76%',
+            once: true,
+          },
+        });
+
+        tl.from(nodes, {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.16,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+        });
+
+        if (flowLine) {
+          tl.to(
+            flowLine,
+            {
+              strokeDashoffset: 0,
+              duration: 1.1,
+              ease: 'power2.inOut',
+            },
+            0.15
+          );
+        }
+      }, diagram);
+
+      return () => ctx.revert();
+    });
+  }
+
+  initSustainabilityAnimation();
+</script>
+

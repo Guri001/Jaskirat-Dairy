@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output & Astro generated types
+dist/
+.astro/
+
+# Wrangler
+.wrangler/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
