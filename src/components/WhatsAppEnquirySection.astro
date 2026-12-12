@@ -10,7 +10,7 @@ const initialHref = buildWhatsAppUrl(initialMessage);
 
 <section id="live-enquiry" class="bg-cream py-20 sm:py-24 lg:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 rounded-3xl border border-beige bg-warm-white p-6 shadow-sm sm:p-10 lg:grid-cols-12 lg:gap-12">
+    <div class="grid grid-cols-1 gap-8 rounded-3xl border border-beige bg-warm-white p-4 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
       <!-- Left: Weekly Price Policy & Product Selector -->
       <div class="space-y-6 lg:col-span-6">
         <div class="space-y-3">
@@ -79,26 +79,26 @@ const initialHref = buildWhatsAppUrl(initialMessage);
           </a>
           <a
             href={SITE_CONFIG.contact.mailtoHref}
-            class="inline-flex items-center gap-2.5 text-ink/85 hover:text-primary sm:col-span-2"
+            class="inline-flex min-w-0 items-center gap-2.5 break-words text-ink/85 hover:text-primary sm:col-span-2"
           >
             <Mail class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-            <span>{SITE_CONFIG.contact.email}</span>
+            <span class="min-w-0 break-words">{SITE_CONFIG.contact.email}</span>
           </a>
         </div>
       </div>
 
       <!-- Right: Interactive WhatsApp Message Composer & Preview -->
       <div class="lg:col-span-6">
-        <div class="flex h-full flex-col justify-between rounded-3xl border border-beige bg-cream p-5 sm:p-6">
+        <div class="flex h-full flex-col justify-between rounded-3xl border border-beige bg-cream p-4 sm:p-6">
           <div class="space-y-4">
             <!-- Preview Header -->
-            <div class="flex items-center justify-between border-b border-beige pb-4">
-              <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-forest font-editorial text-sm font-bold text-warm-white">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-beige pb-4">
+              <div class="flex min-w-0 items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest font-editorial text-sm font-bold text-warm-white">
                   JD
                 </span>
-                <div>
-                  <div class="text-sm font-bold text-forest">
+                <div class="min-w-0">
+                  <div class="truncate text-sm font-bold text-forest">
                     {SITE_CONFIG.businessName} - {SITE_CONFIG.owner.name}
                   </div>
                   <div class="text-xs text-primary">
@@ -106,7 +106,7 @@ const initialHref = buildWhatsAppUrl(initialMessage);
                   </div>
                 </div>
               </div>
-              <span class="rounded-full bg-warm-white px-2.5 py-1 text-xs font-medium text-ink/70 ring-1 ring-beige">
+              <span class="shrink-0 whitespace-nowrap rounded-full bg-warm-white px-2.5 py-1 text-xs font-medium text-ink/70 ring-1 ring-beige">
                 Message Preview
               </span>
             </div>

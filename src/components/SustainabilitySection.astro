@@ -26,14 +26,14 @@ const iconMap = {
         </p>
       </div>
 
-      <span class="inline-flex w-fit items-center gap-2 rounded-full border border-beige bg-cream px-4 py-2 text-xs font-medium text-forest">
-        <Recycle class="h-4 w-4 text-primary" aria-hidden="true" />
+      <span class="inline-flex w-fit items-center gap-2 rounded-2xl border border-beige bg-cream px-4 py-2 text-xs font-medium text-forest sm:rounded-full">
+        <Recycle class="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <span>Sustainable Use of Available Resources</span>
       </span>
     </div>
 
     <!-- Circular Sustainability Flow Diagram (SVG + Progressive GSAP ScrollTrigger) -->
-    <div id="sustain-diagram" class="relative mt-12 rounded-3xl border border-beige bg-cream p-6 sm:p-8 lg:p-10">
+    <div id="sustain-diagram" class="relative mt-12 rounded-3xl border border-beige bg-cream p-4 sm:p-8 lg:p-10">
       <!-- Desktop Horizontal Progressive SVG Connector -->
       <svg
         viewBox="0 0 1000 44"
@@ -60,7 +60,7 @@ const iconMap = {
         <polyline points="878,14 889,22 878,30" fill="none" stroke="#276B43" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
 
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
         {
           SUSTAINABILITY_STAGES.map((stage, idx) => {
             const Icon = iconMap[stage.icon];
