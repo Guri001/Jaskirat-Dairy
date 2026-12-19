@@ -11,7 +11,9 @@ const PROVISIONAL_MAPS_QUERY = encodeURIComponent(
 
 export const SITE_CONFIG = {
   businessName: 'JASKIRAT DAIRY',
+  businessNamePunjabi: 'ਜਸਕੀਰਤ ਡੇਅਰੀ',
   tagline: 'Fresh Milk. Responsible Farming. Healthy Animals.',
+  taglinePunjabi: 'ਤਾਜ਼ਾ ਦੁੱਧ • ਜ਼ਿੰਮੇਵਾਰ ਡੇਅਰੀ • ਸਿਹਤਮੰਦ ਪਸ਼ੂ',
   establishedDate: '1 January 2018',
   establishedYear: '2018',
   businessType: 'Sole Proprietorship',
@@ -19,7 +21,8 @@ export const SITE_CONFIG = {
   udyamRegistration: 'UDYAM-PB-08-0057452',
   owner: {
     name: 'Jaskirat Singh',
-    designation: 'Owner',
+    punjabiName: 'ਜਸਕੀਰਤ ਸਿੰਘ',
+    designation: 'Founder & Owner',
   },
   contact: {
     mobileDisplay: '+91 9780650443',
@@ -30,8 +33,8 @@ export const SITE_CONFIG = {
   },
   address: {
     line1: 'Bahadarpur, Gurdaspur Road,',
-    line2: 'Batala, Punjab, India – 143505',
-    full: 'Bahadarpur, Gurdaspur Road, Batala, Punjab, India – 143505',
+    line2: 'Batala, Punjab, India - 143505',
+    full: 'Bahadarpur, Gurdaspur Road, Batala, Punjab, India - 143505',
     locality: 'Batala',
     region: 'Punjab',
     postalCode: '143505',
@@ -50,26 +53,25 @@ export const SITE_CONFIG = {
     label: 'Enquire for Current Price',
     officeNote: 'Updated price list available at the dairy office every week.',
     explanation:
-      'Product prices vary depending on seasonal availability, market conditions, and festive demand. An updated price list is displayed at the dairy office every week. Please contact Jaskirat Dairy directly via WhatsApp for current prices and availability.',
+      'Product prices vary with seasonal availability and market conditions. An updated price list is displayed at the dairy office every week. Contact Jaskirat Dairy on WhatsApp for current prices and availability.',
   },
   about: {
     businessParagraphs: [
-      'Established in 2018, Jaskirat Dairy is a professionally managed dairy farm based in Punjab, specialising in the production of fresh cow and buffalo milk and dairy products.',
-      'The farm focuses on quality animal feed, animal welfare, hygiene and sustainable farming practices.',
-      'We take pride in producing fresh milk from healthy, well-cared-for cows and buffaloes.',
+      'Established on 1 January 2018, Jaskirat Dairy is a dairy farm in Batala, Punjab, producing fresh cow and buffalo milk and traditional dairy products.',
+      'Daily farm operations focus on quality cattle feed, regular cleaning, veterinary monitoring, and sustainable use of farm waste.',
     ],
     ownerParagraphs: [
-      'Jaskirat Singh comes from a farming family in Punjab. With an agricultural background and a desire to build something meaningful for himself, his family and the local community, he identified a business opportunity in the growing demand for fresh milk and quality dairy products.',
-      'He established Jaskirat Dairy on 1 January 2018, combining his agricultural background with responsible dairy farming practices.',
+      'Jaskirat Singh comes from an agricultural family in Punjab and has hands-on experience in farming and livestock care.',
+      'He started Jaskirat Dairy on 1 January 2018 as a Sole Proprietorship in Bahadarpur, Batala, to supply fresh milk and dairy products locally and to processing facilities.',
     ],
   },
   navItems: [
     { id: 'home', label: 'Home', href: '#home' },
     { id: 'about', label: 'About Us', href: '#about' },
-    { id: 'products', label: 'Our Products', href: '#products' },
-    { id: 'animal-welfare', label: 'Animal Welfare', href: '#animal-welfare' },
-    { id: 'sustainability', label: 'Sustainability', href: '#sustainability' },
-    { id: 'contact', label: 'Contact Us', href: '#contact' },
+    { id: 'founder', label: 'Founder', href: '#founder' },
+    { id: 'products', label: 'Products', href: '#products' },
+    { id: 'animal-welfare', label: 'Animal Care', href: '#animal-welfare' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ] satisfies NavItem[],
 } as const;
 

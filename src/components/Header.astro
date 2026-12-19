@@ -51,10 +51,13 @@ const headerWaUrl = buildWhatsAppUrl(
           </svg>
         </span>
         <div>
-          <span id="brand-title" class="font-editorial block text-base font-bold tracking-tight text-warm-white transition-colors duration-300 sm:text-lg">
+          <span id="brand-title" class="font-editorial block text-base font-bold leading-tight tracking-tight text-warm-white transition-colors duration-300 sm:text-lg">
             {SITE_CONFIG.businessName}
           </span>
-          <span id="brand-sub" class="block text-xs text-cream/85 transition-colors duration-300">
+          <span id="brand-punjabi" class="font-gurmukhi block text-xs font-medium leading-tight text-cream/90 transition-colors duration-300">
+            {SITE_CONFIG.businessNamePunjabi}
+          </span>
+          <span id="brand-sub" class="block text-[11px] leading-tight text-cream/80 transition-colors duration-300">
             Batala, Punjab • Est. {SITE_CONFIG.establishedYear}
           </span>
         </div>
@@ -148,6 +151,7 @@ const headerWaUrl = buildWhatsAppUrl(
     const utility = document.getElementById('header-utility');
     const brandBadge = document.getElementById('brand-badge');
     const brandTitle = document.getElementById('brand-title');
+    const brandPunjabi = document.getElementById('brand-punjabi');
     const brandSub = document.getElementById('brand-sub');
     const menuBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
@@ -169,7 +173,9 @@ const headerWaUrl = buildWhatsAppUrl(
         brandBadge?.classList.add('bg-forest', 'text-warm-white', 'ring-forest');
         brandTitle?.classList.remove('text-warm-white');
         brandTitle?.classList.add('text-forest');
-        brandSub?.classList.remove('text-cream/85');
+        brandPunjabi?.classList.remove('text-cream/90');
+        brandPunjabi?.classList.add('text-primary');
+        brandSub?.classList.remove('text-cream/80');
         brandSub?.classList.add('text-ink/70');
         menuBtn?.classList.remove('bg-warm-white/15', 'text-warm-white', 'ring-warm-white/25');
         menuBtn?.classList.add('bg-cream', 'text-forest', 'ring-beige');
@@ -181,7 +187,9 @@ const headerWaUrl = buildWhatsAppUrl(
         brandBadge?.classList.remove('bg-forest', 'ring-forest');
         brandTitle?.classList.add('text-warm-white');
         brandTitle?.classList.remove('text-forest');
-        brandSub?.classList.add('text-cream/85');
+        brandPunjabi?.classList.add('text-cream/90');
+        brandPunjabi?.classList.remove('text-primary');
+        brandSub?.classList.add('text-cream/80');
         brandSub?.classList.remove('text-ink/70');
         menuBtn?.classList.add('bg-warm-white/15', 'text-warm-white', 'ring-warm-white/25');
         menuBtn?.classList.remove('bg-cream', 'text-forest', 'ring-beige');
@@ -251,7 +259,7 @@ const headerWaUrl = buildWhatsAppUrl(
       if (e.key === 'Escape') setDrawerOpen(false);
     });
 
-    const sectionIds = ['home', 'about', 'products', 'animal-welfare', 'sustainability', 'contact'];
+    const sectionIds = ['home', 'about', 'founder', 'products', 'animal-welfare', 'sustainability', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

@@ -11,7 +11,7 @@ const directWaHref = buildWhatsAppUrl(
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="max-w-2xl space-y-3">
       <p class="text-xs font-semibold uppercase tracking-widest text-primary">
-        Contact Us
+        Contact Us <span class="font-gurmukhi font-medium tracking-normal">• ਸੰਪਰਕ ਕਰੋ</span>
       </p>
       <h2 class="font-editorial text-3xl font-bold tracking-tight text-forest sm:text-4xl">
         Visit or Contact {SITE_CONFIG.businessName}
@@ -148,15 +148,6 @@ const directWaHref = buildWhatsAppUrl(
             class="absolute inset-0 h-full w-full border-0"
           ></iframe>
         </div>
-
-        {
-          SITE_CONFIG.maps.isProvisional && (
-            <div class="border-t border-beige bg-warm-white px-5 py-2.5 text-xs text-ink/70 sm:px-6">
-              Showing provisional map view for the verified street address. Replace{' '}
-              <code class="font-mono text-forest">PUBLIC_GOOGLE_MAPS_URL</code> when the exact Google Maps place link is provided.
-            </div>
-          )
-        }
       </div>
     </div>
   </div>

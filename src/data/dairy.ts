@@ -1,11 +1,12 @@
 import type { ImageMetadata } from 'astro';
 
-import heroPastureImg from '@/assets/images/cattle-feed.jpg';
-import cowIndiaImg from '@/assets/images/cow-india.jpg';
-import buffaloFarmImg from '@/assets/images/buffalo-farm.jpg';
-import dairyShedImg from '@/assets/images/dairy-shed.jpg';
+import heroPastureImg from '@/assets/images/farm-hero-dairy.jpg';
+import sahiwalCowImg from '@/assets/images/sahiwal-cow.jpg';
+import farmShedFeedImg from '@/assets/images/farm-shed-feed.jpg';
+import buffaloTroughFeedImg from '@/assets/images/buffalo-trough-feed.webp';
+import ventilatedShedImg from '@/assets/images/ventilated-shed.webp';
 import pastureCowsImg from '@/assets/images/pasture-cows.jpg';
-import milkCollectionImg from '@/assets/images/milk-collection.jpg';
+import farmMilkCansImg from '@/assets/images/farm-milk-cans.jpg';
 
 import cowMilkImg from '@/assets/images/cow-milk.jpg';
 import buffaloMilkImg from '@/assets/images/buffalo-milk.jpg';
@@ -16,38 +17,31 @@ import curdDahiImg from '@/assets/images/curd-dahi.jpg';
 import gheeImg from '@/assets/images/ghee.jpg';
 import khoyaImg from '@/assets/images/khoya.jpg';
 
-import biogasImg from '@/assets/images/biogas.jpg';
 import soilFertilityImg from '@/assets/images/soil-fertiliser.jpg';
 
 export const FARM_IMAGES = {
   heroPasture: {
     src: heroPastureImg,
-    alt: 'Representative photograph of Indian cows and buffaloes grazing in green agricultural pasture',
+    alt: 'Glass milk bottles, curd, butter, and paneer on a wooden table with a Punjab cattle shed and green fields in the background',
   },
-  aboutCow: {
-    src: cowIndiaImg,
-    alt: 'Representative photograph of an Indian Sahiwal dairy cow',
+  aboutShed: {
+    src: farmShedFeedImg,
+    alt: 'Cows and buffaloes eating fresh green fodder inside a ventilated Punjab dairy shed',
   },
-  aboutBuffalo: {
-    src: buffaloFarmImg,
-    alt: 'Representative photograph of a Murrah dairy buffalo',
-  },
-  dairyShed: {
-    src: dairyShedImg,
-    alt: 'Representative photograph of a clean, ventilated dairy cattle shed',
-  },
-  biogasPlant: {
-    src: biogasImg,
-    alt: 'Representative photograph of a farm biogas production unit in India',
+  aboutPasture: {
+    src: pastureCowsImg,
+    alt: 'Cattle grazing in green pasture',
   },
   punjabFields: {
     src: soilFertilityImg,
-    alt: 'Representative aerial view of green agricultural farmland in Punjab, India',
+    alt: 'Aerial view of green agricultural farmland in Punjab, India',
   },
 } as const;
 
 export interface DairyProduct {
   id: string;
+  englishName: string;
+  punjabiName: string;
   name: string;
   categoryTag: string;
   description: string;
@@ -58,75 +52,83 @@ export interface DairyProduct {
 export const PRODUCTS: DairyProduct[] = [
   {
     id: 'fresh-cow-milk',
-    name: 'Fresh Cow Milk',
+    englishName: 'Fresh Cow Milk',
+    punjabiName: 'ਤਾਜ਼ਾ ਗਾਂ ਦਾ ਦੁੱਧ',
+    name: 'Fresh Cow Milk (ਤਾਜ਼ਾ ਗਾਂ ਦਾ ਦੁੱਧ)',
     categoryTag: 'Fresh Milk',
-    description:
-      'Wholesome daily cow milk produced from healthy, well-cared-for cows nourished with quality feed.',
+    description: 'Daily cow milk from cows raised on balanced green fodder and clean shed care.',
     image: cowMilkImg,
-    alt: 'Representative photograph of a glass of fresh cow milk',
+    alt: 'Glass of fresh cow milk',
   },
   {
     id: 'fresh-buffalo-milk',
-    name: 'Fresh Buffalo Milk',
+    englishName: 'Fresh Buffalo Milk',
+    punjabiName: 'ਤਾਜ਼ਾ ਮੱਝ ਦਾ ਦੁੱਧ',
+    name: 'Fresh Buffalo Milk (ਤਾਜ਼ਾ ਮੱਝ ਦਾ ਦੁੱਧ)',
     categoryTag: 'Fresh Milk',
-    description:
-      'Naturally rich and creamy buffalo milk handled cleanly every day for households and traditional use.',
+    description: 'Rich daily buffalo milk handled cleanly for households and traditional preparation.',
     image: buffaloMilkImg,
-    alt: 'Representative photograph of a glass of fresh buffalo milk',
+    alt: 'Glass of fresh buffalo milk',
   },
   {
-    id: 'cream',
-    name: 'Cream',
+    id: 'paneer',
+    englishName: 'Paneer',
+    punjabiName: 'ਪਨੀਰ',
+    name: 'Paneer (ਪਨੀਰ)',
     categoryTag: 'Fresh Dairy',
-    description:
-      'Smooth, rich dairy cream gently separated from fresh farm milk under clean, hygienic conditions.',
-    image: creamImg,
-    alt: 'Representative photograph of thick, fresh dairy cream in a bowl',
+    description: 'Fresh soft paneer prepared cleanly from daily farm milk for everyday cooking.',
+    image: cheeseImg,
+    alt: 'Fresh white paneer cubes',
+  },
+  {
+    id: 'pure-ghee',
+    englishName: 'Pure Ghee',
+    punjabiName: 'ਦੇਸੀ ਘਿਓ',
+    name: 'Pure Ghee (ਦੇਸੀ ਘਿਓ)',
+    categoryTag: 'Traditional Dairy',
+    description: 'Traditional clarified desi ghee prepared from farm milk fat.',
+    image: gheeImg,
+    alt: 'Golden desi ghee in a stainless steel container',
   },
   {
     id: 'butter',
-    name: 'Butter',
+    englishName: 'Butter',
+    punjabiName: 'ਮੱਖਣ',
+    name: 'Butter (ਮੱਖਣ)',
     categoryTag: 'Fresh Dairy',
-    description:
-      'Clean, wholesome dairy butter crafted from fresh cream with natural richness and steady quality.',
+    description: 'Fresh dairy butter churned from farm cream under clean conditions.',
     image: butterImg,
-    alt: 'Representative photograph of a block of fresh dairy butter on a plate',
+    alt: 'Fresh dairy butter on a plate',
   },
   {
-    id: 'cheese',
-    name: 'Cheese',
-    categoryTag: 'Fresh Dairy',
-    description:
-      'Fresh farm dairy cheese prepared cleanly from daily milk for everyday home cooking.',
-    image: cheeseImg,
-    alt: 'Representative photograph of fresh white dairy paneer cheese cubes',
-  },
-  {
-    id: 'curd-dahi',
-    name: 'Curd (Dahi)',
+    id: 'curd',
+    englishName: 'Curd',
+    punjabiName: 'ਦਹੀਂ',
+    name: 'Curd (ਦਹੀਂ)',
     categoryTag: 'Traditional Dairy',
-    description:
-      'Smooth, freshly set dahi prepared from pure farm milk, suited for daily family meals.',
+    description: 'Freshly set plain dahi prepared from daily milk for everyday family meals.',
     image: curdDahiImg,
-    alt: 'Representative photograph of fresh plain curd (dahi) set in a clay bowl',
+    alt: 'Plain curd (dahi) set in a clay bowl',
   },
   {
-    id: 'ghee',
-    name: 'Ghee',
-    categoryTag: 'Traditional Dairy',
-    description:
-      'Traditional golden clarified dairy ghee prepared carefully from wholesome farm milk fat.',
-    image: gheeImg,
-    alt: 'Representative photograph of golden homemade ghee in a stainless container',
+    id: 'cream',
+    englishName: 'Cream',
+    punjabiName: 'ਮਲਾਈ',
+    name: 'Cream (ਮਲਾਈ)',
+    categoryTag: 'Fresh Dairy',
+    description: 'Fresh dairy cream separated cleanly from daily cow and buffalo milk.',
+    image: creamImg,
+    alt: 'Fresh dairy cream in a bowl',
   },
   {
     id: 'khoya',
-    name: 'Khoya',
+    englishName: 'Khoya',
+    punjabiName: 'ਖੋਆ',
+    name: 'Khoya (ਖੋਆ)',
     categoryTag: 'Traditional Dairy',
-    description:
-      'Rich traditional milk solids (khoya) prepared from fresh farm milk for sweets and festive cooking.',
+    description: 'Traditional milk solids (khoya) prepared slowly from fresh farm milk.',
     image: khoyaImg,
-    alt: 'Representative photograph of fresh traditional dairy khoya',
+    alt: 'Fresh traditional dairy khoya',
   },
 ];
 
@@ -146,70 +148,70 @@ export const WELFARE_CHECKPOINTS: WelfareCheckpoint[] = [
     title: 'Nutritious and Quality Feed',
     summary: 'Balanced daily nutrition for cows and buffaloes.',
     detail:
-      'Cows and buffaloes receive nutritious and quality feed selected carefully to support natural herd health and clean milk production.',
+      'Cows and buffaloes receive fresh green fodder and balanced feed to support natural herd health and clean milk production.',
     icon: 'wheat',
-    image: heroPastureImg,
-    alt: 'Representative photograph of cattle grazing on green fodder in an Indian pasture',
+    image: buffaloTroughFeedImg,
+    alt: 'Murrah buffaloes and cattle eating chopped fodder from a feeding trough in a dairy farm yard',
   },
   {
     number: '02',
     title: 'Clean and Ventilated Sheds',
     summary: 'Airy, properly ventilated animal housing.',
     detail:
-      'Animal sheds are kept clean and properly ventilated so the herd stays comfortable across Punjab’s seasonal temperatures.',
+      'Animal sheds are kept clean and ventilated so cattle and buffaloes stay comfortable across Punjab seasons.',
     icon: 'wind',
-    image: dairyShedImg,
-    alt: 'Representative photograph of a clean and ventilated dairy cattle shed',
+    image: ventilatedShedImg,
+    alt: 'Cattle resting inside an airy, high-roof ventilated dairy shed',
   },
   {
     number: '03',
     title: 'Regular Water Baths and Animal Cleaning',
     summary: 'Routine bathing and grooming for comfort.',
     detail:
-      'Cows and buffaloes receive regular water baths and cleaning to maintain animal comfort, coolness, and daily hygiene.',
+      'Cows and buffaloes receive regular water baths and cleaning to maintain comfort, coolness, and daily hygiene.',
     icon: 'droplets',
-    image: buffaloFarmImg,
-    alt: 'Representative photograph of a clean Murrah buffalo at a dairy farm',
+    image: farmMilkCansImg,
+    alt: 'Buffaloes and cows resting in a clean shaded farm yard with stainless milk cans',
   },
   {
     number: '04',
     title: 'Farm Premises Cleaning and Maintenance',
     summary: 'Consistent upkeep across farm grounds.',
     detail:
-      'Regular cleaning and maintenance of farm premises keep milking and housing areas orderly and sanitary every day.',
+      'Regular cleaning and upkeep of farm premises keep milking and housing areas orderly and sanitary every day.',
     icon: 'sparkles',
     image: pastureCowsImg,
-    alt: 'Representative photograph of cows in clean green pasture surroundings',
+    alt: 'Cattle grazing in open green pasture',
   },
   {
     number: '05',
     title: 'Periodic Veterinary Health Check-ups',
     summary: 'Proactive veterinary monitoring.',
     detail:
-      'Periodic veterinary health check-ups help ensure every cow and buffalo remains healthy and receives timely care.',
+      'Periodic veterinary check-ups help ensure every cow and buffalo stays healthy and receives timely care.',
     icon: 'stethoscope',
-    image: cowIndiaImg,
-    alt: 'Representative photograph of a healthy Indian Sahiwal cow',
+    image: sahiwalCowImg,
+    alt: 'Healthy Indian Sahiwal dairy cow',
   },
   {
     number: '06',
     title: 'Proper Animal Vaccination',
     summary: 'Scheduled preventive herd protection.',
     detail:
-      'Proper animal vaccination schedules are followed responsibly to protect herd wellness year-round.',
+      'Scheduled animal vaccinations are followed responsibly to protect herd health year-round.',
     icon: 'shield',
-    image: buffaloFarmImg,
-    alt: 'Representative photograph of a healthy Indian dairy buffalo',
+    image: farmShedFeedImg,
+    alt: 'Cattle and buffaloes cared for inside a ventilated shed',
   },
   {
     number: '07',
     title: 'Maintenance of Animal Health and Vaccination Records',
     summary: 'Documented care and vaccination tracking.',
     detail:
-      'Animal health and vaccination records are diligently maintained on the farm for consistent long-term herd management.',
+      'Animal health and vaccination records are maintained on the farm for consistent long-term herd management.',
     icon: 'clipboard',
-    image: dairyShedImg,
-    alt: 'Representative photograph of managed dairy cattle inside a farm shed',
+    image: farmMilkCansImg,
+    alt: 'Dairy farm cattle and milk collection equipment',
   },
 ];
 
@@ -225,28 +227,28 @@ export const SUSTAINABILITY_STAGES: SustainabilityStage[] = [
     step: '01',
     title: 'Cow and Buffalo Waste',
     description:
-      'Animal waste generated daily at the dairy farm is collected systematically as part of premise hygiene.',
+      'Animal waste generated daily at the farm is collected systematically as part of shed hygiene.',
     icon: 'recycle',
   },
   {
     step: '02',
     title: 'Biogas Production',
     description:
-      'Animal waste is utilised for clean biogas production, supporting responsible energy use on the farm.',
+      'Animal waste is utilised for clean biogas production to support responsible energy use.',
     icon: 'flame',
   },
   {
     step: '03',
     title: 'Natural Fertiliser',
     description:
-      'Organic by-products from farm waste are converted into natural fertiliser without wasteful disposal.',
+      'Organic farm waste by-products are converted into natural fertiliser instead of being wasted.',
     icon: 'leaf',
   },
   {
     step: '04',
-    title: 'Improving Agricultural Soil Fertility',
+    title: 'Improving Soil Fertility',
     description:
-      'Natural fertiliser is returned to farmland to support agricultural soil fertility and sustainable resource use.',
+      'Natural fertiliser is returned to farmland to support agricultural soil fertility.',
     icon: 'sprout',
   },
 ];
@@ -265,24 +267,23 @@ export const SUPPLY_CHANNELS: SupplyChannel[] = [
     description:
       'Jaskirat Dairy supplies fresh milk to Amul milk processing facilities, connecting daily farm output in Batala to wider dairy processing.',
     badge: 'Milk Supply',
-    image: milkCollectionImg,
-    alt: 'Representative photograph of an Indian rural milk collection centre',
+    image: farmMilkCansImg,
+    alt: 'Stainless steel milk cans with fresh milk, butter, paneer, and ghee beside a cattle shed',
   },
   {
     title: 'Local Customers',
     description:
-      'Local households and regular buyers rely on Jaskirat Dairy for fresh cow and buffalo milk alongside traditional dairy products.',
+      'Local households and regular buyers purchase fresh cow and buffalo milk along with traditional dairy products.',
     badge: 'Community',
     image: cowMilkImg,
-    alt: 'Representative photograph of fresh dairy milk for household customers',
+    alt: 'Fresh cow milk in a glass',
   },
   {
     title: 'Residents of Surrounding Villages',
     description:
-      'Residents of surrounding villages visit the dairy farm in Bahadarpur to purchase fresh milk directly from the source.',
+      'Residents from nearby villages visit the farm in Bahadarpur to buy fresh milk directly.',
     badge: 'Direct Farm Purchase',
-    image: cowIndiaImg,
-    alt: 'Representative photograph of an Indian dairy cow at a farm',
+    image: sahiwalCowImg,
+    alt: 'Indian Sahiwal dairy cow',
   },
 ];
-

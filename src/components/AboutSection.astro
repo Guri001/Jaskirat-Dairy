@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { Building2, Calendar, MapPin, User } from 'lucide-astro';
+import { Building2, Calendar, MapPin } from 'lucide-astro';
 import { FARM_IMAGES } from '@/data/dairy';
 import { SITE_CONFIG } from '@/data/site';
 
@@ -9,19 +9,19 @@ const milestones = [
     label: '1 January 2018',
     title: 'Established in Batala, Punjab',
     detail:
-      'Jaskirat Singh founded Jaskirat Dairy as a Sole Proprietorship, combining his family agricultural background with responsible dairy farming.',
+      'Started by Jaskirat Singh as a Sole Proprietorship combining agricultural experience with responsible dairy farming.',
   },
   {
     label: 'Dairy Product Manufacturing',
     title: 'Fresh Milk & Traditional Dairy',
     detail:
-      'Focused on producing fresh cow and buffalo milk alongside curd (dahi), cream, butter, cheese, ghee, and khoya.',
+      'Producing fresh cow and buffalo milk alongside paneer (ਪਨੀਰ), pure ghee (ਦੇਸੀ ਘਿਓ), butter (ਮੱਖਣ), curd (ਦਹੀਂ), cream (ਮਲਾਈ), and khoya (ਖੋਆ).',
   },
   {
-    label: 'Community & Responsible Farming',
+    label: 'Community & Farm Care',
     title: 'Welfare, Hygiene & Sustainability',
     detail:
-      'Serving local customers, surrounding village residents, and Amul milk processing facilities with steady attention to animal care and farm hygiene.',
+      'Supplying local households, nearby village buyers, and Amul milk processing facilities while maintaining clean sheds and cattle health records.',
   },
 ];
 ---
@@ -29,14 +29,14 @@ const milestones = [
 <section id="about" class="bg-cream py-20 sm:py-24 lg:py-28">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-      <!-- Editorial Photo Composition (Truthfully Labeled as Representative Imagery) -->
+      <!-- Editorial Photo Composition -->
       <div class="about-reveal lg:col-span-6">
         <div class="relative">
           <div class="overflow-hidden rounded-3xl border border-beige bg-warm-white p-3 shadow-sm">
             <div class="overflow-hidden rounded-2xl">
               <Image
-                src={FARM_IMAGES.aboutCow.src}
-                alt={FARM_IMAGES.aboutCow.alt}
+                src={FARM_IMAGES.aboutShed.src}
+                alt={FARM_IMAGES.aboutShed.alt}
                 widths={[600, 960]}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="lazy"
@@ -45,11 +45,11 @@ const milestones = [
             </div>
           </div>
 
-          <!-- Secondary Overlapping Buffalo Inset on Larger Screens -->
+          <!-- Secondary Overlapping Pasture Inset on Larger Screens -->
           <div class="mt-4 overflow-hidden rounded-3xl border border-beige bg-warm-white p-3 shadow-sm sm:absolute sm:-bottom-8 sm:-right-4 sm:mt-0 sm:w-56 sm:rounded-2xl sm:p-2 sm:shadow-md">
             <Image
-              src={FARM_IMAGES.aboutBuffalo.src}
-              alt={FARM_IMAGES.aboutBuffalo.alt}
+              src={FARM_IMAGES.aboutPasture.src}
+              alt={FARM_IMAGES.aboutPasture.alt}
               widths={[400, 600]}
               sizes="240px"
               loading="lazy"
@@ -59,30 +59,19 @@ const milestones = [
         </div>
       </div>
 
-      <!-- Business & Owner Story -->
+      <!-- Business Story -->
       <div class="about-reveal space-y-6 lg:col-span-6">
         <div class="space-y-3">
           <p class="text-xs font-semibold uppercase tracking-widest text-primary">
-            About Jaskirat Dairy
+            About Us <span class="font-gurmukhi font-medium tracking-normal">• ਸਾਡੇ ਬਾਰੇ</span>
           </p>
           <h2 class="font-editorial text-3xl font-bold tracking-tight text-forest sm:text-4xl">
-            Rooted in Punjab’s Agricultural Heritage Since 2018
+            Dairy Farming in Batala, Punjab Since 2018
           </h2>
         </div>
 
         <div class="space-y-3.5 text-base leading-relaxed text-ink/85">
           {SITE_CONFIG.about.businessParagraphs.map((para) => <p>{para}</p>)}
-        </div>
-
-        <!-- Owner Introduction -->
-        <div class="rounded-2xl border border-beige bg-warm-white p-5 sm:p-6">
-          <div class="mb-2 flex items-center gap-2.5 text-sm font-semibold text-forest">
-            <User class="h-4 w-4 text-primary" aria-hidden="true" />
-            <span>{SITE_CONFIG.owner.name} - {SITE_CONFIG.owner.designation}</span>
-          </div>
-          <div class="space-y-2.5 text-sm leading-relaxed text-ink/80">
-            {SITE_CONFIG.about.ownerParagraphs.map((para) => <p>{para}</p>)}
-          </div>
         </div>
 
         <!-- Factual Business Metadata Pills -->

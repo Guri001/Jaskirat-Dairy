@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/lora";
 @import "@fontsource-variable/nunito-sans";
+@import "@fontsource-variable/noto-sans-gurmukhi";
 
 @theme {
   --color-forest: #183F2B;
@@ -11,8 +12,9 @@
   --color-sage: #A8B99C;
   --color-ink: #1B241D;
 
-  --font-serif: "Lora Variable", Georgia, "Times New Roman", serif;
-  --font-sans: "Nunito Sans Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Lora Variable", "Noto Sans Gurmukhi Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito Sans Variable", "Noto Sans Gurmukhi Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-gurmukhi: "Noto Sans Gurmukhi Variable", system-ui, sans-serif;
 }
 
 @layer base {
@@ -33,6 +35,10 @@
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
+  }
+
+  .font-gurmukhi {
+    font-family: var(--font-gurmukhi);
   }
 
   :focus-visible {

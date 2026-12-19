@@ -31,27 +31,29 @@ import { SITE_CONFIG } from '@/data/site';
     ></div>
   </div>
 
-  <!-- Decorative Parallax Botanical Accent -->
-  <div
-    id="hero-decor-layer"
-    aria-hidden="true"
-    class="pointer-events-none absolute -right-24 top-28 hidden h-96 w-96 rounded-full border border-warm-white/15 bg-sage/10 blur-xs lg:block"
-  ></div>
-
   <!-- Foreground Hero Content -->
   <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-    <div id="hero-text-layer" class="max-w-2xl space-y-6 will-change-transform">
+    <div id="hero-text-layer" class="max-w-2xl space-y-5 will-change-transform">
       <div class="inline-flex items-center gap-2 rounded-full border border-warm-white/25 bg-warm-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cream backdrop-blur-sm">
         <Sprout class="h-3.5 w-3.5 text-sage" aria-hidden="true" />
-        <span>{SITE_CONFIG.businessName} • Batala, Punjab</span>
+        <span>Bahadarpur, Batala, Punjab • Est. {SITE_CONFIG.establishedYear}</span>
       </div>
 
-      <h1 class="font-editorial text-4xl font-bold leading-[1.12] tracking-tight text-warm-white sm:text-5xl lg:text-6xl">
-        {SITE_CONFIG.tagline}
-      </h1>
+      <div class="space-y-1.5">
+        <h1 class="font-editorial text-4xl font-bold leading-[1.08] tracking-tight text-warm-white sm:text-5xl lg:text-6xl">
+          {SITE_CONFIG.businessName}
+        </h1>
+        <p class="font-gurmukhi text-xl font-semibold tracking-normal text-sage sm:text-2xl lg:text-[1.65rem]">
+          {SITE_CONFIG.businessNamePunjabi}
+        </p>
+      </div>
 
-      <p class="max-w-xl text-base leading-relaxed text-cream/90 sm:text-lg">
-        Fresh cow and buffalo milk from a farm committed to animal welfare, quality feed and responsible dairy farming.
+      <p class="font-editorial text-lg font-medium text-cream/95 sm:text-xl">
+        {SITE_CONFIG.tagline}
+      </p>
+
+      <p class="max-w-xl text-sm leading-relaxed text-cream/85 sm:text-base">
+        Fresh cow and buffalo milk and traditional dairy products from a Batala farm focused on quality feed, clean sheds, and responsible animal care.
       </p>
 
       <div class="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
@@ -90,7 +92,6 @@ import { SITE_CONFIG } from '@/data/site';
     const hero = document.getElementById('home');
     const bgLayer = document.getElementById('hero-bg-layer');
     const textLayer = document.getElementById('hero-text-layer');
-    const decorLayer = document.getElementById('hero-decor-layer');
 
     if (!hero || !bgLayer || !textLayer) return;
 
@@ -99,7 +100,7 @@ import { SITE_CONFIG } from '@/data/site';
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         gsap.to(bgLayer, {
-          yPercent: 14,
+          yPercent: 12,
           ease: 'none',
           scrollTrigger: {
             trigger: hero,
@@ -110,8 +111,8 @@ import { SITE_CONFIG } from '@/data/site';
         });
 
         gsap.to(textLayer, {
-          y: -36,
-          opacity: 0.85,
+          y: -28,
+          opacity: 0.9,
           ease: 'none',
           scrollTrigger: {
             trigger: hero,
@@ -120,20 +121,6 @@ import { SITE_CONFIG } from '@/data/site';
             scrub: 0.6,
           },
         });
-
-        if (decorLayer) {
-          gsap.to(decorLayer, {
-            y: -70,
-            x: -24,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: hero,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 0.8,
-            },
-          });
-        }
       }, hero);
 
       return () => ctx.revert();

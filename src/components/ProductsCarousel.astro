@@ -11,10 +11,10 @@ import { buildProductWhatsAppMessage, buildWhatsAppUrl, SITE_CONFIG } from '@/da
     <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
       <div class="max-w-2xl space-y-3">
         <p class="text-xs font-semibold uppercase tracking-widest text-primary">
-          Our Products
+          Our Products <span class="font-gurmukhi font-medium tracking-normal">• ਸਾਡੇ ਉਤਪਾਦ</span>
         </p>
         <h2 class="font-editorial text-3xl font-bold tracking-tight text-forest sm:text-4xl">
-          Fresh Milk &amp; Traditional Dairy Range
+          Fresh Milk &amp; Traditional Dairy Products
         </h2>
         <p class="text-base leading-relaxed text-ink/80">
           {SITE_CONFIG.pricingPolicy.explanation}
@@ -90,7 +90,12 @@ import { buildProductWhatsAppMessage, buildWhatsAppUrl, SITE_CONFIG } from '@/da
                   </div>
 
                   <div class="space-y-1.5 px-1">
-                    <h3 class="font-editorial text-xl font-bold text-forest">{product.name}</h3>
+                    <h3 class="font-editorial text-lg font-bold leading-snug text-forest">
+                      {product.englishName}{' '}
+                      <span class="font-gurmukhi font-semibold text-primary">
+                        ({product.punjabiName})
+                      </span>
+                    </h3>
                     <p class="text-sm leading-relaxed text-ink/80">{product.description}</p>
                   </div>
                 </div>
