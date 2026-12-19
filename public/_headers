@@ -1,6 +1,4 @@
-/*
-  Cloudflare Static Asset Caching Headers
-*/
+# Cloudflare Static Asset Caching Headers
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
