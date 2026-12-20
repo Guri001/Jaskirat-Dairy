@@ -1,12 +1,18 @@
 import type { ImageMetadata } from 'astro';
 
 import heroPastureImg from '@/assets/images/farm-hero-dairy.jpg';
-import sahiwalCowImg from '@/assets/images/sahiwal-cow.jpg';
 import farmShedFeedImg from '@/assets/images/farm-shed-feed.jpg';
 import buffaloTroughFeedImg from '@/assets/images/buffalo-trough-feed.webp';
 import ventilatedShedImg from '@/assets/images/ventilated-shed.webp';
+import buffaloWaterBathImg from '@/assets/images/buffalo-water-bath.webp';
+import farmCleaningImg from '@/assets/images/farm-cleaning.webp';
+import vetCheckupImg from '@/assets/images/vet-checkup.webp';
+import animalVaccinationImg from '@/assets/images/animal-vaccination.webp';
+import healthRecordsImg from '@/assets/images/health-records.webp';
 import pastureCowsImg from '@/assets/images/pasture-cows.jpg';
-import farmMilkCansImg from '@/assets/images/farm-milk-cans.jpg';
+import supplyProcessingImg from '@/assets/images/supply-processing.webp';
+import supplyCustomersImg from '@/assets/images/supply-customers.webp';
+import supplyVillageImg from '@/assets/images/supply-village.webp';
 
 import cowMilkImg from '@/assets/images/cow-milk.jpg';
 import buffaloMilkImg from '@/assets/images/buffalo-milk.jpg';
@@ -170,8 +176,8 @@ export const WELFARE_CHECKPOINTS: WelfareCheckpoint[] = [
     detail:
       'Cows and buffaloes receive regular water baths and cleaning to maintain comfort, coolness, and daily hygiene.',
     icon: 'droplets',
-    image: farmMilkCansImg,
-    alt: 'Buffaloes and cows resting in a clean shaded farm yard with stainless milk cans',
+    image: buffaloWaterBathImg,
+    alt: 'Murrah buffalo receiving a water bath and cleaning in a shaded dairy farm yard',
   },
   {
     number: '04',
@@ -180,8 +186,8 @@ export const WELFARE_CHECKPOINTS: WelfareCheckpoint[] = [
     detail:
       'Regular cleaning and upkeep of farm premises keep milking and housing areas orderly and sanitary every day.',
     icon: 'sparkles',
-    image: pastureCowsImg,
-    alt: 'Cattle grazing in open green pasture',
+    image: farmCleaningImg,
+    alt: 'Sweeping and cleaning the brick yard around the cattle shed and feeding troughs',
   },
   {
     number: '05',
@@ -190,8 +196,8 @@ export const WELFARE_CHECKPOINTS: WelfareCheckpoint[] = [
     detail:
       'Periodic veterinary check-ups help ensure every cow and buffalo stays healthy and receives timely care.',
     icon: 'stethoscope',
-    image: sahiwalCowImg,
-    alt: 'Healthy Indian Sahiwal dairy cow',
+    image: vetCheckupImg,
+    alt: 'Veterinarian examining a Murrah buffalo with a stethoscope beside a cattle shed',
   },
   {
     number: '06',
@@ -200,8 +206,8 @@ export const WELFARE_CHECKPOINTS: WelfareCheckpoint[] = [
     detail:
       'Scheduled animal vaccinations are followed responsibly to protect herd health year-round.',
     icon: 'shield',
-    image: farmShedFeedImg,
-    alt: 'Cattle and buffaloes cared for inside a ventilated shed',
+    image: animalVaccinationImg,
+    alt: 'Preparing cold-chain vaccines and syringes beside buffaloes in a dairy farm yard',
   },
   {
     number: '07',
@@ -210,8 +216,8 @@ export const WELFARE_CHECKPOINTS: WelfareCheckpoint[] = [
     detail:
       'Animal health and vaccination records are maintained on the farm for consistent long-term herd management.',
     icon: 'clipboard',
-    image: farmMilkCansImg,
-    alt: 'Dairy farm cattle and milk collection equipment',
+    image: healthRecordsImg,
+    alt: 'Maintaining animal health registers, ear-tag notes, and vaccination records in the dairy farm yard',
   },
 ];
 
@@ -267,23 +273,23 @@ export const SUPPLY_CHANNELS: SupplyChannel[] = [
     description:
       'Jaskirat Dairy supplies fresh milk to Amul milk processing facilities, connecting daily farm output in Batala to wider dairy processing.',
     badge: 'Milk Supply',
-    image: farmMilkCansImg,
-    alt: 'Stainless steel milk cans with fresh milk, butter, paneer, and ghee beside a cattle shed',
+    image: supplyProcessingImg,
+    alt: 'Stainless steel bulk milk cooling tank, weighing scale, and aluminum milk cans inside a rural dairy chilling room',
   },
   {
     title: 'Local Customers',
     description:
       'Local households and regular buyers purchase fresh cow and buffalo milk along with traditional dairy products.',
     badge: 'Community',
-    image: cowMilkImg,
-    alt: 'Fresh cow milk in a glass',
+    image: supplyCustomersImg,
+    alt: 'Fresh milk in a stainless steel dolchi, glass bottle, and steel tumbler with curd and paneer on a granite kitchen counter',
   },
   {
     title: 'Residents of Surrounding Villages',
     description:
       'Residents from nearby villages visit the farm in Bahadarpur to buy fresh milk directly.',
     badge: 'Direct Farm Purchase',
-    image: sahiwalCowImg,
-    alt: 'Indian Sahiwal dairy cow',
+    image: supplyVillageImg,
+    alt: 'Aluminum milk cans beside a Punjab brick cattle shed with Murrah buffaloes at the feeding trough',
   },
 ];
